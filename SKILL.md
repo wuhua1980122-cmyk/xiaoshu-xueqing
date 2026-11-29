@@ -120,3 +120,23 @@ Xiaoshu.config({
 | `启动局域网课堂.bat` | Windows 一键启动 | 低 |
 | `start-classroom.sh` | Linux/Mac 一键启动 | 低 |
 | 用户的 HTML | 课件本体 + 注入的 client 脚本 + report 埋点 | 高 |
+| `csv2dash.js` | 课后复盘大屏生成器：CSV → 单文件 HTML（内嵌 ECharts） | 低 |
+| `echarts.min.js` | ECharts 5，由 csv2dash.js 内嵌到输出 HTML | 低 |
+
+## 课后复盘大屏（csv2dash）
+
+课堂结束后，教师端点「导出 CSV」，然后用 `csv2dash.js` 一键生成独立的复盘大屏 HTML：
+
+```bash
+node csv2dash.js 导出的学情.csv
+# 输出：同目录下的 学情复盘大屏.html（单文件，双击即开）
+```
+
+大屏内容：
+- 统计卡：学生总数 / 均分 / 达标率 / 已掌握 / 需复习 / 总交互
+- ECharts 图表：评分分布柱状图、自评等级饼图、求助行为柱图
+- ORP 分布区块（有 ORP 列时自动显示，无则隐藏）
+- Top 10 排行榜
+- 完整学生明细表
+
+特点：单文件输出（ECharts 内嵌）、无需网络、无需服务器、自适应列名。
